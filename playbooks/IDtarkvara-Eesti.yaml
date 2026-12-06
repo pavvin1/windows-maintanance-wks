@@ -1,4 +1,4 @@
-#Created for mass instell update Estonian ID-Software
+#Created for mass instell update Estonian ID-Software by pavel
 ---
 - name: Install Estonian ID software 
   hosts: all
