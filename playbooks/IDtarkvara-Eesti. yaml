@@ -1,0 +1,39 @@
+#Created for mass instell update Estonian ID-Software
+---
+- name: Install Estonian ID software 
+  hosts: all
+  gather_facts: false
+
+  vars:
+    id_software_url: "https://installer.id.ee/media/win/Open-EID-26.11.0.8443.exe" # you must manualy changed idsooftware verions!
+    id_software_directory: 'C:\idkaartinstall'
+    id_software_installer: 'C:\idkaartinstall\IDkaart.exe'
+
+  tasks:
+    - name: Create installer directory
+      ansible.windows.win_file:
+        path: "{{ id_software_directory }}"
+        state: directory
+
+    - name: Download ID software installer
+      ansible.windows.win_get_url:
+        url: "{{ id_software_url }}"
+        dest: "{{ id_software_installer }}"
+        force: true
+
+    - name: Install ID software silently
+      ansible.windows.win_package:
+        path: "{{ id_software_installer }}"
+        arguments: /quiet NoBrowserRestart=0 IconsDesktop=0
+        state: present
+        expected_return_code:
+          - 0
+          - 3010
+      register: id_software_install
+
+    - name: Show whether a reboot is required
+      ansible.builtin.debug:
+        msg: >-
+          Installation finished.
+          Reboot required:
+          {{ id_software_install.reboot_required | default(false) }}
