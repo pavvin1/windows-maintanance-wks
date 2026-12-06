@@ -24,7 +24,7 @@
     - name: Install ID software silently
       ansible.windows.win_package:
         path: "{{ id_software_installer }}"
-        arguments: /quiet NoBrowserRestart=0 IconsDesktop=0
+        arguments: /quiet NoBrowserRestart=0 IconsDesktop=1
         state: present
         expected_return_code:
           - 0
