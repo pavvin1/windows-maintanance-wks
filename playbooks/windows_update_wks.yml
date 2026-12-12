@@ -44,4 +44,4 @@
         reboot_timeout: 2000
         post_reboot_delay: 60
       when: update_result is not unreachable
-      # - update_result.reboot_required | default(false)
+       - update_result.reboot_required | default(false)
